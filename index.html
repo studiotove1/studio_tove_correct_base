@@ -994,13 +994,41 @@ img[src="assets/gott-hjarta.jpg"] {
     aspect-ratio: auto;
     object-fit: contain;
 }
+#black .card img.art {
+  display: block;
+  width: 94%;
+  height: auto !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  margin: 0 auto;
+  border: 1px solid #222;
+  box-sizing: border-box;
+}
+
+/* BUS artwork links and preview product details */
+#black .bus-card-link { display: block; color: inherit; text-decoration: none; }
+#black .bus-card-link:hover img { opacity: .85; }
+#black .bus-card-link:focus-visible { outline: 2px solid #171717; outline-offset: 5px; }
+.bus-product { scroll-margin-top: 100px; }
+.bus-product .stage { background: #fffdfa; padding: 28px; }
+.bus-product .frame { max-width: min(85%, 620px); width: 52%; }
+.bus-product .frame img { max-height: 72vh; width: 100%; height: auto; object-fit: contain; }
+.bus-product .choice:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
+.bus-product .choice.active { background: #f4f0ea; }
+.bus-product .add:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 768px) {
+  .bus-product { scroll-margin-top: 75px; }
+  .bus-product .stage { min-height: 360px; padding: 16px; }
+  .bus-product .frame img { max-height: 60vh; }
+}
     </style>
 
 </head>
 
 <body>
     <header class="nav">
-        <nav class="nav-left"><a href="#collection">Shop</a><a href="#about">About</a><a href="#info">Info</a></nav><a
+        <nav class="nav-left"><a href="#about">About</a><a href="#info">Info</a><a href="#collection">Folk</a><a href="#black">BUS</a></nav><a
             class="brand" href="#">Studio Tove</a>
         <nav class="nav-right"><a href="#collection">Search</a><button class="cart-trigger" id="cartTrigger"><span
                     class="bag"></span><span id="cartCount">0</span></button></nav>
@@ -1068,7 +1096,7 @@ document.querySelector('.signup').addEventListener('submit', async function(even
                 href="#collection">Explore the Collection</a>
         </section>
         <section class="collection" id="collection">
-            <p class="section-title">Limited Edition Artwork</p>
+            <p class="section-title">COLLECTION 01 — FOLK</p>
             <div class="grid">
                 <article class="card">
     <img class="art" src="assets/gott-hjarta.jpg">
@@ -1126,6 +1154,56 @@ document.querySelector('.signup').addEventListener('submit', async function(even
 </article>
             </div>
         </section>
+        <section class="collection" id="black">
+  <p class="section-title">COLLECTION 02 — BUS</p>
+  <div class="grid">
+    <article class="card">
+      <a class="bus-card-link" href="#bus-en-kar-skeptiker" aria-label="View Kär i skeptiker"><img class="art" src="assets/kär i skeptiker.jpg" alt="Kär i skeptiker">
+      <h2>Kär i skeptiker</h2></a>
+      <p class="meta">Collection 02 — Bus</p>
+    </article>
+    <article class="card">
+      <a class="bus-card-link" href="#bus-sjunker" aria-label="View Sjunker"><img class="art" src="assets/sjunker.jpg" alt="Sjunker">
+      <h2>Sjunker</h2></a>
+      <p class="meta">Collection 02 — Bus</p>
+    </article>
+    <article class="card">
+      <a class="bus-card-link" href="#bus-smalter" aria-label="View Smälter"><img class="art" src="assets/smälter.jpg" alt="Smälter">
+      <h2>Smälter</h2></a>
+      <p class="meta">Collection 02 — Bus</p>
+    </article>
+    <article class="card">
+      <a class="bus-card-link" href="#bus-sos" aria-label="View SOS"><img class="art" src="assets/SOS.jpg" alt="SOS">
+      <h2>SOS</h2></a>
+      <p class="meta">Collection 02 — Bus</p>
+    </article>
+    <article class="card">
+  <a class="bus-card-link" href="#bus-glomska" aria-label="View Glömska"><img class="art" src="assets/glömska.jpg" alt="Glömska">
+  <h2>Glömska</h2></a>
+  <p class="meta">Collection 02 — Bus</p>
+</article>
+<article class="card">
+  <a class="bus-card-link" href="#bus-mamma" aria-label="View Mamma"><img class="art" src="assets/mamma.jpg" alt="Mamma">
+  <h2>Mamma</h2></a>
+  <p class="meta">Collection 02 — Bus</p>
+</article>
+<article class="card">
+  <a class="bus-card-link" href="#bus-tjoho" aria-label="View Tjoho."><img class="art" src="assets/tjoho..jpg" alt="Tjoho.">
+  <h2>Tjoho.</h2></a>
+  <p class="meta">Collection 02 — Bus</p>
+</article>
+<article class="card">
+  <a class="bus-card-link" href="#bus-grubbel" aria-label="View Grubbel"><img class="art" src="assets/grubbel.jpg" alt="Grubbel">
+  <h2>Grubbel</h2></a>
+  <p class="meta">Collection 02 — Bus</p>
+</article>
+<article class="card">
+  <a class="bus-card-link" href="#bus-pronomen" aria-label="View Pronomen"><img class="art" src="assets/pronomen.jpg" alt="Pronomen">
+  <h2>Pronomen</h2></a>
+  <p class="meta">Collection 02 — Bus</p>
+</article>
+  </div>
+</section>
         <div id="products"></div>
         <section class="about" id="about"><img src="assets/about-tove.jpg" alt="Tove Hähnel">
             <div>
@@ -1522,9 +1600,73 @@ const shopifyVariants = {
         const frames = [['No frame', 0, 'none'], ['Walnut', 450, 'walnut'], ['Black', 350, 'black']];
         const root = document.getElementById('products');
         products.forEach(p => { root.insertAdjacentHTML('beforeend', `<section class="product" id="${p.id}" data-title="${p.title}" data-img="${p.img}" data-room="${p.room}"><div><div class="view-toggle"><button class="artBtn active">Artwork</button><button class="roomBtn">View in a room</button></div><div class="stage"><div class="frame"><img src="${p.img}" alt="${p.title}"></div></div><p class="note">Room view shows approximate proportions.</p></div><div class="detail"><p class="limited">Limited edition print</p><h2>${p.title}</h2><div class="controls"><p class="label">Size</p><div class="choices sizeChoices">${sizesByProduct[p.id].map((s, i) => `<button class="choice ${i === 0 ? 'active' : ''}" data-price="${s[1]}" data-width="${s[2]}">${s[0]}</button>`).join('')}</div><p class="label">Frame</p><div class="choices frameChoices">${frames.map((f, i) => `<button class="choice ${i === 0 ? 'active' : ''}" data-price="${f[1]}" data-frame="${f[2]}">${f[2] === 'walnut' ? '<span class="swatch w"></span>' : f[2] === 'black' ? '<span class="swatch b"></span>' : ''}${f[0]}</button>`).join('')}</div><p class="product-price">299 SEK</p><button class="add">Add to Cart</button></div></div></section>`) });
+
+        // BUS has an interactive preview. Checkout stays disabled until real
+        // print dimensions, prices, and Shopify/Gelato variants are configured.
+        const busArtworks = [
+          { id: 'kar-i-skeptiker', title: 'Kär i skeptiker', img: 'assets/kär i skeptiker.jpg' },
+          { id: 'sjunker', title: 'Sjunker', img: 'assets/sjunker.jpg' },
+          { id: 'smalter', title: 'Smälter', img: 'assets/smälter.jpg' },
+          { id: 'sos', title: 'SOS', img: 'assets/SOS.jpg' },
+          { id: 'glomska', title: 'Glömska', img: 'assets/glömska.jpg' },
+          { id: 'mamma', title: 'Mamma', img: 'assets/mamma.jpg' },
+          { id: 'tjoho', title: 'Tjoho.', img: 'assets/tjoho..jpg' },
+          { id: 'grubbel', title: 'Grubbel', img: 'assets/grubbel.jpg' },
+          { id: 'pronomen', title: 'Pronomen', img: 'assets/pronomen.jpg' }
+        ];
+        for (const artwork of busArtworks) {
+          const section = document.createElement('section');
+          section.className = 'product bus-product';
+          section.id = 'bus-' + artwork.id;
+          section.innerHTML = `
+            <div>
+              <div class="stage"><div class="frame"><img src="${artwork.img}" alt="${artwork.title}"></div></div>
+              <p class="note">Preview of the artwork. Print sizes and prices will be confirmed before ordering opens.</p>
+            </div>
+            <div class="detail">
+              <p class="limited">Collection 02 — Bus</p>
+              <h2>${artwork.title}</h2>
+              <div class="controls">
+                <p class="label">Size preview</p>
+                <div class="choices sizeChoices" role="group" aria-label="Preview size">
+                  <button type="button" class="choice active" data-width="52" aria-pressed="true">Small</button>
+                  <button type="button" class="choice" data-width="68" aria-pressed="false">Medium</button>
+                  <button type="button" class="choice" data-width="85" aria-pressed="false">Large</button>
+                </div>
+                <p class="label">Frame preview</p>
+                <div class="choices frameChoices" role="group" aria-label="Preview frame">
+                  <button type="button" class="choice active" data-frame="none" aria-pressed="true">No frame</button>
+                  <button type="button" class="choice" data-frame="walnut" aria-pressed="false"><span class="swatch w"></span>Walnut</button>
+                  <button type="button" class="choice" data-frame="black" aria-pressed="false"><span class="swatch b"></span>Black</button>
+                </div>
+                <p class="product-price">Price to be confirmed</p>
+                <button class="add" type="button" disabled>Ordering soon</button>
+              </div>
+            </div>`;
+          root.appendChild(section);
+          const frame = section.querySelector('.frame');
+          section.querySelectorAll('.choices').forEach(group => {
+            group.querySelectorAll('.choice').forEach(button => {
+              button.addEventListener('click', () => {
+                group.querySelectorAll('.choice').forEach(choice => {
+                  choice.classList.remove('active');
+                  choice.setAttribute('aria-pressed', 'false');
+                });
+                button.classList.add('active');
+                button.setAttribute('aria-pressed', 'true');
+                if (group.classList.contains('frameChoices')) {
+                  frame.className = 'frame' + (button.dataset.frame === 'none' ? '' : ' ' + button.dataset.frame);
+                } else {
+                  frame.style.width = button.dataset.width + '%';
+                }
+              });
+            });
+          });
+        }
+
                 let cart = [];
 
-        document.querySelectorAll('.product').forEach(sec => {
+        document.querySelectorAll('.product:not(.bus-product)').forEach(sec => {
             const stage = sec.querySelector('.stage');
             const frame = sec.querySelector('.frame');
             const price = sec.querySelector('.product-price');
