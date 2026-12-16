@@ -70,6 +70,41 @@
             text-decoration: none
         }
 
+        .collections-menu {
+            position: relative
+        }
+
+        .collections-menu summary {
+            cursor: pointer;
+            list-style: none
+        }
+
+        .collections-menu summary::-webkit-details-marker {
+            display: none
+        }
+
+        .collections-options {
+            position: absolute;
+            top: calc(100% + 16px);
+            left: -18px;
+            z-index: 40;
+            min-width: 130px;
+            padding: 10px 0;
+            background: var(--paper);
+            border: 1px solid var(--line);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, .1);
+        }
+
+        .collections-options a {
+            display: block;
+            padding: 11px 18px;
+        }
+
+        .collections-options a:hover,
+        .collections-options a:focus-visible {
+            background: var(--soft);
+        }
+
         .brand {
             font-size: 29px;
             letter-spacing: .3em;
@@ -139,7 +174,8 @@
         .collection {
             max-width: 1220px;
             margin: auto;
-            padding: 0 34px 90px
+            padding: 0 34px 90px;
+            scroll-margin-top: 100px
         }
 
         .section-title {
@@ -789,18 +825,36 @@
     .nav{
         padding:14px 18px;
         display:grid;
-        grid-template-columns:1fr auto 1fr;
+        grid-template-columns:1fr auto;
         align-items:center;
     }
 
     .nav-left{
-        gap:14px;
+        grid-column:1 / -1;
+        grid-row:2;
+        gap:clamp(18px, 7vw, 30px);
+        justify-content:center;
     }
 
-    .nav-left a:nth-child(2),
-    .nav-left a:nth-child(3),
+    .brand{
+        grid-column:1;
+        grid-row:1;
+        justify-self:start;
+    }
+
+    .nav-right{
+        grid-column:2;
+        grid-row:1;
+        justify-content:flex-end;
+    }
+
     .nav-right > a{
         display:none;
+    }
+
+    .collections-options{
+        left:50%;
+        transform:translateX(-50%);
     }
 
     .brand{
@@ -1013,14 +1067,14 @@ img[src="assets/gott-hjarta.jpg"] {
 .bus-product { scroll-margin-top: 100px; }
 .bus-product .stage { background: #fffdfa; padding: 28px; }
 .bus-product .frame { max-width: min(85%, 620px); width: 52%; }
-.bus-product .frame img { max-height: 72vh; width: 100%; height: auto; object-fit: contain; }
+.bus-product .frame img { max-height: none; width: 100%; height: auto; object-fit: contain; }
 .bus-product .choice:focus-visible { outline: 2px solid #171717; outline-offset: 2px; }
 .bus-product .choice.active { background: #f4f0ea; }
-.bus-product .add:disabled { opacity: .55; cursor: not-allowed; }
+.bus-product .bus-shop-link { display: block; box-sizing: border-box; text-align: center; text-decoration: none; }
 @media (max-width: 768px) {
   .bus-product { scroll-margin-top: 75px; }
   .bus-product .stage { min-height: 360px; padding: 16px; }
-  .bus-product .frame img { max-height: 60vh; }
+  .bus-product .frame img { max-height: none; }
 }
     </style>
 
@@ -1028,7 +1082,7 @@ img[src="assets/gott-hjarta.jpg"] {
 
 <body>
     <header class="nav">
-        <nav class="nav-left"><a href="#about">About</a><a href="#info">Info</a><a href="#collection">Folk</a><a href="#black">BUS</a></nav><a
+        <nav class="nav-left"><a href="#about">About</a><a href="#info">Info</a><details class="collections-menu"><summary>Collections</summary><div class="collections-options"><a href="#black">BUS</a><a href="#collection">FOLK</a></div></details></nav><a
             class="brand" href="#">Studio Tove</a>
         <nav class="nav-right"><a href="#collection">Search</a><button class="cart-trigger" id="cartTrigger"><span
                     class="bag"></span><span id="cartCount">0</span></button></nav>
@@ -1158,7 +1212,7 @@ document.querySelector('.signup').addEventListener('submit', async function(even
   <p class="section-title">COLLECTION 02 — BUS</p>
   <div class="grid">
     <article class="card">
-      <a class="bus-card-link" href="#bus-en-kar-skeptiker" aria-label="View Kär i skeptiker"><img class="art" src="assets/kär i skeptiker.jpg" alt="Kär i skeptiker">
+      <a class="bus-card-link" href="#bus-kar-i-skeptiker" aria-label="View Kär i skeptiker"><img class="art" src="assets/kär i skeptiker.jpg" alt="Kär i skeptiker">
       <h2>Kär i skeptiker</h2></a>
       <p class="meta">Collection 02 — Bus</p>
     </article>
@@ -1188,7 +1242,7 @@ document.querySelector('.signup').addEventListener('submit', async function(even
   <p class="meta">Collection 02 — Bus</p>
 </article>
 <article class="card">
-  <a class="bus-card-link" href="#bus-tjoho" aria-label="View Tjoho."><img class="art" src="assets/tjoho..jpg" alt="Tjoho.">
+      <a class="bus-card-link" href="#bus-tjoho" aria-label="View Tjoho."><img class="art" src="assets/tjoho..jpg" alt="Tjoho.">
   <h2>Tjoho.</h2></a>
   <p class="meta">Collection 02 — Bus</p>
 </article>
@@ -1311,6 +1365,10 @@ document.querySelector('.signup').addEventListener('submit', async function(even
 
 </footer>
     <script>
+        const busCollection = document.getElementById('black');
+        const folkCollection = document.getElementById('collection');
+        folkCollection.before(busCollection);
+
         const products = [
             { id: 'gubben', title: 'Gubben', img: 'assets/gubben-new.jpg', room: 'assets/room-gubben-premium.jpg', story: 'Jag vet inte om jag varit ung. Det spelar ingen roll. Lugnet är ändå nu.' },
             { id: 'kvinnan', title: 'Kvinnan', img: 'assets/kvinnan.jpg', room: 'assets/room-kvinnan-premium.jpg', story: 'Jag dansar nätterna långa på Barcelonas heta gator. Jag vet vem du är innan vi möts.' },
@@ -1601,8 +1659,9 @@ const shopifyVariants = {
         const root = document.getElementById('products');
         products.forEach(p => { root.insertAdjacentHTML('beforeend', `<section class="product" id="${p.id}" data-title="${p.title}" data-img="${p.img}" data-room="${p.room}"><div><div class="view-toggle"><button class="artBtn active">Artwork</button><button class="roomBtn">View in a room</button></div><div class="stage"><div class="frame"><img src="${p.img}" alt="${p.title}"></div></div><p class="note">Room view shows approximate proportions.</p></div><div class="detail"><p class="limited">Limited edition print</p><h2>${p.title}</h2><div class="controls"><p class="label">Size</p><div class="choices sizeChoices">${sizesByProduct[p.id].map((s, i) => `<button class="choice ${i === 0 ? 'active' : ''}" data-price="${s[1]}" data-width="${s[2]}">${s[0]}</button>`).join('')}</div><p class="label">Frame</p><div class="choices frameChoices">${frames.map((f, i) => `<button class="choice ${i === 0 ? 'active' : ''}" data-price="${f[1]}" data-frame="${f[2]}">${f[2] === 'walnut' ? '<span class="swatch w"></span>' : f[2] === 'black' ? '<span class="swatch b"></span>' : ''}${f[0]}</button>`).join('')}</div><p class="product-price">299 SEK</p><button class="add">Add to Cart</button></div></div></section>`) });
 
-        // BUS has an interactive preview. Checkout stays disabled until real
-        // print dimensions, prices, and Shopify/Gelato variants are configured.
+        // BUS prices and sizes come from the Shopify product export.
+        // Framed and unframed artworks are separate Shopify products.
+        const busPrices = {"kar-i-skeptiker":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":799.0,"Black frame":799.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"sjunker":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":799.0,"Black frame":799.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"smalter":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":699.0,"Black frame":699.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"sos":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":597.12,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":799.0,"Black frame":799.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"glomska":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":699.0,"Black frame":699.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"mamma":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":799.0,"Black frame":799.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"tjoho":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":699.0,"Black frame":699.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"grubbel":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":699.0,"Black frame":699.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}},"pronomen":{"21x29.7 cm / 8x12\"":{"No frame":299.0,"Dark wood frame":499.0,"Black frame":499.0},"A3 (29.7 x 42  cm)":{"No frame":399.0,"Dark wood frame":699.0,"Black frame":699.0},"A2 (42 x 59.4  cm)":{"No frame":499.0,"Dark wood frame":1099.0,"Black frame":1099.0}}};
         const busArtworks = [
           { id: 'kar-i-skeptiker', title: 'Kär i skeptiker', img: 'assets/kär i skeptiker.jpg' },
           { id: 'sjunker', title: 'Sjunker', img: 'assets/sjunker.jpg' },
@@ -1614,6 +1673,31 @@ const shopifyVariants = {
           { id: 'grubbel', title: 'Grubbel', img: 'assets/grubbel.jpg' },
           { id: 'pronomen', title: 'Pronomen', img: 'assets/pronomen.jpg' }
         ];
+        const busSizes = [
+          ['21x29.7 cm / 8x12"', '21 × 29,7 cm', '52'],
+          ['A3 (29.7 x 42  cm)', 'A3 · 29,7 × 42 cm', '68'],
+          ['A2 (42 x 59.4  cm)', 'A2 · 42 × 59,4 cm', '85']
+        ];
+        const busFrames = [
+          ['No frame', 'Utan ram', 'none'],
+          ['Dark wood frame', 'Mörk träram', 'walnut'],
+          ['Black frame', 'Svart ram', 'black']
+        ];
+        // Shopify variant IDs checked against the live storefront on 15 December 2026.
+        // Order: three unframed sizes, then dark wood/black for each size.
+        const busVariants = {
+          'kar-i-skeptiker': ['59317879603583','59317879636351','59317879669119','59319825760639','59319825793407','59319825826175','59319825858943','59319825891711','59319825924479'],
+          sjunker: ['59309079888255','59309079921023','59309079953791','59319834640767','59319834673535','59319834706303','59319834739071','59319834771839','59319834804607'],
+          smalter: ['59309169082751','59309169115519','59309169148287','59319851680127','59319851712895','59319851745663','59319851778431','59319851811199','59319851843967'],
+          sos: ['59176273871231','59176273903999','59317914370431','59319780573567','59319829168511','59319780606335','59319829201279','59319780639103','59319829234047'],
+          glomska: ['59309210009983','59309210042751','59309210075519','59319855939967','59319855972735','59319856005503','59319856038271','59319856071039','59319856103807'],
+          mamma: ['59176257028479','59176257061247','59317908832639','59319813505407','59319838638463','59319813538175','59319838671231','59319813570943','59319838703999'],
+          tjoho: ['59314157355391','59314157388159','59314157420927','59319870194047','59319870226815','59319870259583','59319870292351','59319870325119','59319870357887'],
+          grubbel: ['59309213974911','59309214007679','59309214040447','59319874322815','59319874355583','59319874388351','59319874421119','59319874453887','59319874486655'],
+          pronomen: ['59309217972607','59309218005375','59309218038143','59319912137087','59319912169855','59319912202623','59319912235391','59319912268159','59319912300927']
+        };
+        const formatBusPrice = amount =>
+          new Intl.NumberFormat('sv-SE', { minimumFractionDigits: amount % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(amount) + ' kr';
         for (const artwork of busArtworks) {
           const section = document.createElement('section');
           section.className = 'product bus-product';
@@ -1621,30 +1705,38 @@ const shopifyVariants = {
           section.innerHTML = `
             <div>
               <div class="stage"><div class="frame"><img src="${artwork.img}" alt="${artwork.title}"></div></div>
-              <p class="note">Preview of the artwork. Print sizes and prices will be confirmed before ordering opens.</p>
+              <p class="note">Ditt val öppnas i Shopify. Tryck sedan på Lägg till i varukorgen där.</p>
             </div>
             <div class="detail">
               <p class="limited">Collection 02 — Bus</p>
               <h2>${artwork.title}</h2>
               <div class="controls">
-                <p class="label">Size preview</p>
-                <div class="choices sizeChoices" role="group" aria-label="Preview size">
-                  <button type="button" class="choice active" data-width="52" aria-pressed="true">Small</button>
-                  <button type="button" class="choice" data-width="68" aria-pressed="false">Medium</button>
-                  <button type="button" class="choice" data-width="85" aria-pressed="false">Large</button>
+                <p class="label">Storlek</p>
+                <div class="choices sizeChoices" role="group" aria-label="Storlek">
+                  ${busSizes.map(([, label, width], i) => `<button type="button" class="choice ${i === 0 ? 'active' : ''}" data-size-index="${i}" data-width="${width}" aria-pressed="${i === 0}">${label}</button>`).join('')}
                 </div>
-                <p class="label">Frame preview</p>
-                <div class="choices frameChoices" role="group" aria-label="Preview frame">
-                  <button type="button" class="choice active" data-frame="none" aria-pressed="true">No frame</button>
-                  <button type="button" class="choice" data-frame="walnut" aria-pressed="false"><span class="swatch w"></span>Walnut</button>
-                  <button type="button" class="choice" data-frame="black" aria-pressed="false"><span class="swatch b"></span>Black</button>
+                <p class="label">Ram</p>
+                <div class="choices frameChoices" role="group" aria-label="Ram">
+                  ${busFrames.map(([value, label, style], i) => `<button type="button" class="choice ${i === 0 ? 'active' : ''}" data-frame="${value}" data-style="${style}" aria-pressed="${i === 0}">${style === 'walnut' ? '<span class="swatch w"></span>' : style === 'black' ? '<span class="swatch b"></span>' : ''}${label}</button>`).join('')}
                 </div>
-                <p class="product-price">Price to be confirmed</p>
-                <button class="add" type="button" disabled>Ordering soon</button>
+                <p class="product-price"></p>
+                <a class="add bus-shop-link" href="https://1eb00u-rv.myshopify.com/products/${artwork.id}">Fortsätt till köp i Shopify</a>
               </div>
             </div>`;
           root.appendChild(section);
           const frame = section.querySelector('.frame');
+          const link = section.querySelector('.bus-shop-link');
+          const updateBus = () => {
+            const sizeIndex = Number(section.querySelector('.sizeChoices .active').dataset.sizeIndex);
+            const size = busSizes[sizeIndex][0];
+            const frameChoice = section.querySelector('.frameChoices .active').dataset.frame;
+            section.querySelector('.product-price').textContent = formatBusPrice(busPrices[artwork.id][size][frameChoice]);
+            const variantIndex = frameChoice === 'No frame' ? sizeIndex : 3 + sizeIndex * 2 + (frameChoice === 'Black frame' ? 1 : 0);
+            const productHandle = artwork.id + (frameChoice === 'No frame' ? '' : '-1');
+            link.href = 'https://1eb00u-rv.myshopify.com/products/' + productHandle + '?variant=' + busVariants[artwork.id][variantIndex];
+            frame.className = 'frame' + (frameChoice === 'No frame' ? '' : ' ' + section.querySelector('.frameChoices .active').dataset.style);
+            frame.style.width = section.querySelector('.sizeChoices .active').dataset.width + '%';
+          };
           section.querySelectorAll('.choices').forEach(group => {
             group.querySelectorAll('.choice').forEach(button => {
               button.addEventListener('click', () => {
@@ -1654,17 +1746,14 @@ const shopifyVariants = {
                 });
                 button.classList.add('active');
                 button.setAttribute('aria-pressed', 'true');
-                if (group.classList.contains('frameChoices')) {
-                  frame.className = 'frame' + (button.dataset.frame === 'none' ? '' : ' ' + button.dataset.frame);
-                } else {
-                  frame.style.width = button.dataset.width + '%';
-                }
+                updateBus();
               });
             });
           });
+          updateBus();
         }
 
-                let cart = [];
+        let cart = [];
 
         document.querySelectorAll('.product:not(.bus-product)').forEach(sec => {
             const stage = sec.querySelector('.stage');
