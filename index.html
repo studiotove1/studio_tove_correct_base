@@ -328,11 +328,6 @@
             background-position: center 46%
         }
 
-        #violinisten .stage.room {
-           background-position: center 42%;
-           
-        }
-
         #systrarna .stage.room {
             background-position: center 45%
         }
@@ -351,12 +346,6 @@
             top: 30%;
             left: 50%;
             transform: translate(-50%, -50%) scale(1.1)
-        }
-
-        #violinisten .stage.room .frame {
-            top: 30%;
-            left: 50%;
-            transform: translate(-50%, -50%) scale(1.12)
         }
 
         #systrarna .stage.room .frame {
@@ -1194,11 +1183,6 @@ document.querySelector('.signup').addEventListener('submit', async function(even
                     <p class="meta">Limited edition</p>
                     <p class="price">From 299 SEK</p><a class="story-link" href="#barnet">View artwork →</a>
                 </article>
-                <article class="card"><img class="art" src="assets/violinisten.jpg">
-                    <h2>Violinisten</h2>
-                    <p class="meta">Limited edition</p>
-                    <p class="price">From 299 SEK</p><a class="story-link" href="#violinisten">View artwork →</a>
-                </article>
                 <article class="card" id="slarvig-card">
     <img class="art" src="assets/slarvig-historia.jpg">
     <h2>Slarvig historia</h2>
@@ -1373,7 +1357,6 @@ document.querySelector('.signup').addEventListener('submit', async function(even
             { id: 'gubben', title: 'Gubben', img: 'assets/gubben-new.jpg', room: 'assets/room-gubben-premium.jpg', story: 'Jag vet inte om jag varit ung. Det spelar ingen roll. Lugnet är ändå nu.' },
             { id: 'kvinnan', title: 'Kvinnan', img: 'assets/kvinnan.jpg', room: 'assets/room-kvinnan-premium.jpg', story: 'Jag dansar nätterna långa på Barcelonas heta gator. Jag vet vem du är innan vi möts.' },
             { id: 'systrarna', title: 'Systrarna', img: 'assets/lanterns.jpg', room: 'assets/room-systrarna-premium.jpg', story: 'Vi bryr oss inte om vad ni tycker och det har vi aldrig gjort. Men vad tycker du, min syster?' },
-            { id: 'violinisten', title: 'Violinisten', img: 'assets/violinisten.jpg', room: 'assets/room-violinisten-premium.jpg', story: 'Om du stannar en stund kanske du hör min berättelse.' },
             { id: 'barnet', title: 'Barnet', img: 'assets/barnet.jpg', room: 'assets/room-barnet-real.jpg', story: 'Jag charmar även den hungrigaste vargen.' }
             
             ,
@@ -1411,24 +1394,18 @@ document.querySelector('.signup').addEventListener('submit', async function(even
 },
         ];
        const sizesByProduct = {
-    'violinisten': [['20x25', 0, 10], ['35x35', 100, 14]],
-    'gubben': [['13x18', 0, 10], ['27x35', 100, 14], ['40x50', 200, 21]],
+    'gubben': [['27x35', 100, 14], ['40x50', 200, 21]],
     'gott-hjarta': [['25x25', 0, 10], ['35x35', 100, 14], ['50x50', 300, 21], ['70x70', 500, 29]],
     'systrarna': [['20x25', 0, 10], ['30x40', 200, 14], ['40x50', 300, 21]],
-    'slarvig-historia': [['13x18', 0, 10], ['A3 (29.7x42)', 100, 14], ['50x70', 300, 21], ['75x100', 400, 29]],
-    'barnet': [['20x25', 0, 10], ['40x50', 200, 14], ['75x100', 400, 29]],
+        'slarvig-historia': [['A3 (29.7x42)', 100, 14], ['50x70', 300, 21], ['75x100', 400, 29]],
+        'barnet': [['40x50', 200, 14], ['75x100', 400, 21]],
     'kvinnan': [['20x25', 0, 10], ['45x60', 200, 14], ['60x80', 400, 21]],
-    'hemmafrun': [['13x18', 0, 10], ['A2 (42x59.4)', 200, 14], ['A1 (59.4x84.1)', 400, 21], ['70x100', 500, 29]],
-    'farbrorn': [['15x20', 0, 10], ['30x40', 100, 14], ['50x70', 300, 21]]
+    'hemmafrun': [['A2 (42x59.4)', 200, 14], ['A1 (59.4x84.1)', 400, 21], ['70x100', 500, 29]],
+    'farbrorn': [['30x40', 100, 14], ['50x70', 300, 21]]
 };
 const shopifyVariants = {
 
   'gubben': {
-    '13x18': {
-      'No frame': '58433432519039',
-      'Walnut': '58475844862335',
-      'Black': '58475844895103'
-    },
     '27x35': {
       'No frame': '58433432551807',
       'Walnut': '58475844927871',
@@ -1441,25 +1418,7 @@ const shopifyVariants = {
     }
   },
 
-  'violinisten': {
-    '20x25': {
-      'No frame': '58433538228607',
-      'Walnut': '58476015681919',
-      'Black': '58476015714687'
-    },
-    '35x35': {
-      'No frame': '58433538261375',
-      'Walnut': '58476015747455',
-      'Black': '58476015780223'
-    }
-  },
-
   'farbrorn': {
-    '15x20': {
-      'No frame': '58433306198399',
-      'Walnut': '58475709071743',
-      'Black': '58475709104511'
-    },
     '30x40': {
       'No frame': '58388874887551',
       'Walnut': '58475709137279',
@@ -1473,11 +1432,6 @@ const shopifyVariants = {
   },
 
   'slarvig-historia': {
-    '13x18': {
-      'No frame': '58388710883711',
-      'Walnut': '58476128076159',
-      'Black': '58476128108927'
-    },
     'A3 (29.7x42)': {
       'No frame': '58388710916479',
       'Walnut': '58476128141695',
@@ -1532,11 +1486,6 @@ const shopifyVariants = {
   },
 
   'barnet': {
-    '20x25': {
-      'No frame': '58382798455167',
-      'Walnut': '58475970724223',
-      'Black': '58475970756991'
-    },
     '40x50': {
       'No frame': '58382798487935',
       'Walnut': '58475970789759',
@@ -1573,11 +1522,6 @@ const shopifyVariants = {
   },
 
   'hemmafrun': {
-    '13x18': {
-      'No frame': '58456367595903',
-      'Walnut': '58502658359679',
-      'Black': '58502658392447'
-    },
     'A2 (42x59.4)': {
       'No frame': '58456351310207',
       'Walnut': '58502658425215',
@@ -1588,7 +1532,7 @@ const shopifyVariants = {
       'Walnut': '58502658490751',
       'Black': '58502658523519'
     },
-    '75x100': {
+    '70x100': {
       'No frame': '58456351375743',
       'Walnut': '58502658556287',
       'Black': '58502658589055'
@@ -1598,24 +1542,16 @@ const shopifyVariants = {
 };const shopifyPrices = {
 
   'gubben': {
-    '13x18': { 'No frame': 299, 'Walnut': 499, 'Black': 499 },
     '27x35': { 'No frame': 399, 'Walnut': 699, 'Black': 699 },
     '40x50': { 'No frame': 499, 'Walnut': 899, 'Black': 899 }
   },
 
-  'violinisten': {
-    '20x25': { 'No frame': 299, 'Walnut': 499, 'Black': 499 },
-    '35x35': { 'No frame': 399, 'Walnut': 799, 'Black': 799 }
-  },
-
   'farbrorn': {
-    '15x20': { 'No frame': 299, 'Walnut': 499, 'Black': 499 },
     '30x40': { 'No frame': 399, 'Walnut': 899, 'Black': 899 },
     '50x70': { 'No frame': 599, 'Walnut': 1499, 'Black': 1499 }
   },
 
   'slarvig-historia': {
-    '13x18': { 'No frame': 324.46, 'Walnut': 399, 'Black': 399 },
     'A3 (29.7x42)': { 'No frame': 384.32, 'Walnut': 899, 'Black': 899 },
     '50x70': { 'No frame': 499, 'Walnut': 1499, 'Black': 1499 },
     '75x100': { 'No frame': 543.72, 'Walnut': 2299, 'Black': 2299 }
@@ -1634,7 +1570,6 @@ const shopifyVariants = {
   },
 
   'barnet': {
-    '20x25': { 'No frame': 331.52, 'Walnut': 499, 'Black': 499 },
     '40x50': { 'No frame': 405.82, 'Walnut': 1099, 'Black': 1099 },
     '75x100': { 'No frame': 543.72, 'Walnut': 2399, 'Black': 2399 }
   },
@@ -1647,7 +1582,6 @@ const shopifyVariants = {
   },
 
   'hemmafrun': {
-    '13x18': { 'No frame': 299, 'Walnut': 499, 'Black': 499 },
     'A2 (42x59.4)': { 'No frame': 399, 'Walnut': 1299, 'Black': 1299 },
     'A1 (59.4x84.1)': { 'No frame': 499, 'Walnut': 1999, 'Black': 1999 },
     '70x100': { 'No frame': 699, 'Walnut': 2599, 'Black': 2599 }
@@ -1846,6 +1780,8 @@ const shopifyVariants = {
                 render();
                 openCart();
             };
+
+            update();
         });
 
         const drawer = document.getElementById('cart');
